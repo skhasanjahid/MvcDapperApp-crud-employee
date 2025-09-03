@@ -1,0 +1,66 @@
+﻿@model MvcDapperApp.Models.Employee
+
+@{
+    ViewBag.Title = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+
+@if (Model == null)
+{
+    <p class="text-danger">Employee not found.</p>
+}
+else
+{
+    <div class="card shadow p-4">
+        <h4 class="mb-3 text-primary">Personal Information</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model?.Name</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model?.Email</dd>
+
+            <dt class="col-sm-3">Father's Name</dt>
+            <dd class="col-sm-9">@Model?.FatherName</dd>
+
+            <dt class="col-sm-3">Date of Birth</dt>
+            <dd class="col-sm-9">@Model?.DateOfBirth?.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">Gender</dt>
+            <dd class="col-sm-9">@Model?.Gender</dd>
+
+            <dt class="col-sm-3">Address</dt>
+            <dd class="col-sm-9">@Model?.Address</dd>
+
+            <dt class="col-sm-3">Phone</dt>
+            <dd class="col-sm-9">@Model?.Phone</dd>
+
+            <dt class="col-sm-3">Nationality</dt>
+            <dd class="col-sm-9">@Model?.Nationality</dd>
+        </dl>
+
+        <h4 class="mb-3 text-primary">Company Information</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Date of Join</dt>
+            <dd class="col-sm-9">@Model?.DateOfJoin?.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@Model?.DepartmentName</dd>
+
+            <dt class="col-sm-3">Designation</dt>
+            <dd class="col-sm-9">@Model?.Designation</dd>
+        </dl>
+
+        <h4 class="mb-3 text-primary">Financial Information</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Salary</dt>
+            <dd class="col-sm-9">@Model?.Salary</dd>
+
+            <dt class="col-sm-3">Bank No</dt>
+            <dd class="col-sm-9">@Model?.BankNo</dd>
+        </dl>
+
+        <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+    </div>
+}
